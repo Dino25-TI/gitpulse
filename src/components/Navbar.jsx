@@ -4,7 +4,7 @@ import SearchBar from './SearchBar';
 
 function Navbar({ onSearch, loading }) {
   return (
-    <header className="w-full flex flex-wrap items-center justify-between gap-6 mb-8">
+    <header className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-8">
 
       {/* Page Title */}
       <div>
@@ -18,7 +18,7 @@ function Navbar({ onSearch, loading }) {
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-3 flex-wrap">
+      <div className="flex items-center gap-3 flex-wrap w-full lg:w-auto">
         <SearchBar
           onSearch={onSearch}
           loading={loading}

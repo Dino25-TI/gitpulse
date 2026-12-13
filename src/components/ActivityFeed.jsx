@@ -1,10 +1,8 @@
-
 import {
   GitCommit,
   GitPullRequest,
   GitBranch,
   Star,
-  MessageCircle,
   Clock,
 } from 'lucide-react';
 
@@ -49,61 +47,80 @@ const activities = [
 
 function ActivityFeed() {
   return (
-    <div className="bg-[#111827] border border-white/10 rounded-2xl p-6">
+    <section className="h-full bg-[#111827] border border-white/10 rounded-2xl p-5 lg:p-6">
 
       {/* Header */}
-      <div className="mb-6">
-        <h2 className="text-white font-semibold text-lg">
-          Recent Activity
-        </h2>
+      <div className="flex items-center justify-between mb-7">
+        <div>
+          <h2 className="text-white font-semibold text-lg">
+            Recent Activity
+          </h2>
 
-        <p className="text-gray-400 text-sm mt-1">
-          Your latest GitHub activities
-        </p>
+          <p className="text-gray-400 text-sm mt-1">
+            Your latest GitHub activities
+          </p>
+        </div>
+
+        <span className="text-xs text-gray-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">
+          4 Events
+        </span>
       </div>
 
-      {/* Activity List */}
-      <div className="space-y-6">
-        {activities.map((activity, index) => {
-          const Icon = activity.icon;
+      {/* Activity Timeline */}
+      <div className="relative">
 
-          return (
-            <div key={index} className="flex gap-4">
+        {/* Timeline Line */}
+        <div className="absolute left-5 top-5 bottom-5 w-px bg-white/10" />
 
-              <div className={`w-10 h-10 rounded-xl ${activity.bg} flex items-center justify-center shrink-0`}>
-                <Icon size={19} className={activity.color} />
-              </div>
+        <div className="space-y-6">
+          {activities.map((activity, index) => {
+            const Icon = activity.icon;
 
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-white text-sm font-medium">
-                    {activity.title}
+            return (
+              <div
+                key={index}
+                className="relative flex gap-4 group"
+              >
+
+                {/* Activity Icon */}
+                <div className={`relative z-10 w-10 h-10 rounded-xl ${activity.bg} border border-white/5 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200`}>
+                  <Icon size={18} className={activity.color} />
+                </div>
+
+                {/* Activity Information */}
+                <div className="flex-1 min-w-0 pb-1">
+
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h3 className="text-white text-sm font-semibold">
+                      {activity.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-blue-400 text-sm mt-1 break-words">
+                    {activity.repo}
                   </p>
 
-                  <span className="text-blue-400 text-sm">
-                    {activity.repo}
-                  </span>
+                  <p className="text-gray-400 text-xs leading-relaxed mt-2">
+                    {activity.description}
+                  </p>
+
+                  <div className="flex items-center gap-1.5 mt-3 text-gray-500">
+                    <Clock size={12} />
+
+                    <span className="text-xs">
+                      {activity.time}
+                    </span>
+                  </div>
+
                 </div>
 
-                <p className="text-gray-400 text-sm mt-1">
-                  {activity.description}
-                </p>
-
-                <div className="flex items-center gap-1 mt-2 text-gray-500">
-                  <Clock size={13} />
-
-                  <span className="text-xs">
-                    {activity.time}
-                  </span>
-                </div>
               </div>
-
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
-    </div>
+    </section>
   );
 }
 

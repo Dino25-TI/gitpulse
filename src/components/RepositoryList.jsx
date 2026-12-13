@@ -37,10 +37,10 @@ const repositories = [
 
 function RepositoryList() {
   return (
-    <div className="bg-[#111827] border border-white/10 rounded-2xl p-6">
+    <section className="h-full bg-[#111827] border border-white/10 rounded-2xl p-5 lg:p-6">
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-white font-semibold text-lg">
             Popular Repositories
@@ -51,72 +51,83 @@ function RepositoryList() {
           </p>
         </div>
 
-        <button className="text-blue-400 text-sm hover:text-blue-300 transition">
+        <button className="text-blue-400 text-sm hover:text-blue-300 transition whitespace-nowrap">
           View all
         </button>
       </div>
 
-      {/* Repository Items */}
-      <div className="space-y-4">
-        {repositories.map((repo) => (
-          <div
+      {/* Repository Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+    {repositories.map((repo) => (
+        <article
             key={repo.name}
-            className="p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] transition"
-          >
-            <div className="flex items-start justify-between gap-4">
+            className="group flex flex-col min-w-0 min-h-[160px] p-4 rounded-xl border border-white/10 bg-[#0b1020]/60 hover:bg-[#172238] hover:border-blue-500/40 transition-all duration-300"
+        >
 
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <GitBranch size={17} className="text-gray-400" />
+            {/* Repository Information */}
+            <div>
+              <div className="flex items-start justify-between gap-3">
 
-                  <h3 className="text-blue-400 font-semibold hover:underline cursor-pointer">
+                <div className="flex items-center gap-2 min-w-0">
+                  <GitBranch
+                    size={17}
+                    className="text-gray-500 shrink-0"
+                  />
+
+                  <h3 className="text-blue-400 font-semibold text-sm truncate group-hover:text-blue-300">
                     {repo.name}
                   </h3>
                 </div>
 
-                <p className="text-gray-400 text-sm mt-2">
-                  {repo.description}
-                </p>
+                <ExternalLink
+                  size={16}
+                  className="text-gray-500 shrink-0 group-hover:text-blue-400 transition"
+                />
 
-                <div className="flex flex-wrap items-center gap-4 mt-4">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="w-3 h-3 rounded-full"
-                      style={{ backgroundColor: repo.color }}
-                    />
-
-                    <span className="text-gray-300 text-xs">
-                      {repo.language}
-                    </span>
-                  </div>
-
-                  <span className="flex items-center gap-1 text-gray-400 text-xs">
-                    <Star size={14} />
-                    {repo.stars}
-                  </span>
-
-                  <span className="flex items-center gap-1 text-gray-400 text-xs">
-                    <GitFork size={14} />
-                    {repo.forks}
-                  </span>
-
-                  <span className="text-gray-500 text-xs">
-                    Updated {repo.updated}
-                  </span>
-                </div>
               </div>
 
-              <ExternalLink
-                size={17}
-                className="text-gray-500 shrink-0"
-              />
+            <p className="text-gray-400 text-sm leading-relaxed mt-3 min-h-[48px]">
+                {repo.description}
+            </p>
+            </div>
+
+            {/* Repository Statistics */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-4 pt-3 border-t border-white/10">
+
+              <div className="flex items-center gap-2">
+                <span
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: repo.color }}
+                />
+
+                <span className="text-gray-300 text-xs">
+                  {repo.language}
+                </span>
+              </div>
+
+              <span className="flex items-center gap-1.5 text-gray-400 text-xs">
+                <Star size={14} />
+                {repo.stars}
+              </span>
+
+              <span className="flex items-center gap-1.5 text-gray-400 text-xs">
+                <GitFork size={14} />
+                {repo.forks}
+              </span>
+
+              <span className="text-gray-500 text-xs w-full">
+                Updated {repo.updated}
+              </span>
 
             </div>
-          </div>
+
+          </article>
         ))}
+
       </div>
 
-    </div>
+    </section>
   );
 }
 
