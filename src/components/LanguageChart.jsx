@@ -1,3 +1,4 @@
+
 import {
   PieChart,
   Pie,
@@ -20,7 +21,7 @@ const languageColors = {
   Other: '#64748b',
 };
 
-function LanguageChart({ repositories }) {
+function LanguageChart({ repositories = [] }) {
   const languageCounts = {};
 
   repositories.forEach((repo) => {
@@ -39,35 +40,39 @@ function LanguageChart({ repositories }) {
     .map(([name, count]) => ({
       name,
       value: count,
-      percentage: total > 0
-        ? ((count / total) * 100).toFixed(1)
-        : 0,
+      percentage: ((count / total) * 100).toFixed(1),
       color: languageColors[name] || languageColors.Other,
     }))
     .sort((a, b) => b.value - a.value);
 
   return (
-    <div className="bg-[#111827] border border-white/10 rounded-2xl p-6">
+    <section
+      className="h-full min-w-0 rounded-md border border-[#252E4A] bg-[#12182B] flex flex-col gap-6"
+      style={{ padding: '20px' }}
+    >
+      {/* Header */}
+      <header className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-base font-semibold text-[#E6E9F8]">
+            Programming Languages
+          </h2>
 
-      <div className="mb-6">
-        <h2 className="text-white font-semibold text-lg">
-          Programming Languages
-        </h2>
-
-        <p className="text-gray-400 text-sm mt-1">
-          Distribution across your repositories
-        </p>
-      </div>
-
-      {languageData.length === 0 ? (
-        <div className="h-64 flex items-center justify-center text-gray-400 text-sm">
-          No programming language data available.
+          <p className="text-xs text-[#A8B2D1] mt-1">
+            Share across {repositories.length} public repositories
+          </p>
         </div>
-      ) : (
-        <div className="flex flex-col md:flex-row items-center gap-8">
 
-          {/* Pie Chart */}
-          <div className="w-full md:w-1/2 h-64">
+        <span className="px-2.5 py-1 rounded-full bg-[#1E2640] text-xs text-[#A8B2D1] shrink-0">
+          {languageData.length} languages
+        </span>
+      </header>
+
+      {/* Chart and Legend */}
+      {languageData.length > 0 ? (
+        <div className="flex flex-col sm:flex-row items-center gap-7">
+
+          {/* Donut Chart */}
+          <div className="w-44 h-44 shrink-0 relative">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -76,9 +81,10 @@ function LanguageChart({ repositories }) {
                   nameKey="name"
                   cx="50%"
                   cy="50%"
-                  innerRadius={65}
-                  outerRadius={95}
-                  paddingAngle={4}
+                  innerRadius={51}
+                  outerRadius={68}
+                  paddingAngle={3}
+                  stroke="none"
                 >
                   {languageData.map((entry) => (
                     <Cell
@@ -90,10 +96,11 @@ function LanguageChart({ repositories }) {
 
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#1f2937',
-                    border: '1px solid #374151',
-                    borderRadius: '10px',
-                    color: '#fff',
+                    backgroundColor: '#1E2640',
+                    border: '1px solid #252E4A',
+                    borderRadius: '6px',
+                    color: '#E6E9F8',
+                    fontSize: '12px',
                   }}
                   formatter={(value, name) => [
                     `${value} repositories`,
@@ -102,38 +109,52 @@ function LanguageChart({ repositories }) {
                 />
               </PieChart>
             </ResponsiveContainer>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <span className="text-2xl font-bold text-[#E6E9F8]">
+                {total}
+              </span>
+              <span className="text-xs text-[#A8B2D1]">
+                Repos
+              </span>
+            </div>
           </div>
 
           {/* Legend */}
-          <div className="w-full md:w-1/2 space-y-4">
+          <div className="w-full min-w-0 flex-1 space-y-3">
             {languageData.map((language) => (
               <div
                 key={language.name}
-                className="flex items-center justify-between"
+                className="flex items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-3 h-3 rounded-full"
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className="w-2.5 h-2.5 rounded-sm shrink-0"
                     style={{
                       backgroundColor: language.color,
                     }}
                   />
 
-                  <span className="text-gray-300 text-sm">
+                  <span className="text-xs text-[#A8B2D1] truncate">
                     {language.name}
                   </span>
                 </div>
 
-                <span className="text-white text-sm font-semibold">
+                <span className="text-xs font-semibold tabular-nums text-[#E6E9F8]">
                   {language.percentage}%
                 </span>
               </div>
             ))}
           </div>
-
+        </div>
+      ) : (
+        <div className="flex-1 min-h-[176px] flex items-center justify-center text-center">
+          <p className="text-sm text-[#7F8BAA]">
+            No programming language data available.
+          </p>
         </div>
       )}
-    </div>
+    </section>
   );
 }
 

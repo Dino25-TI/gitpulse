@@ -4,7 +4,7 @@ import SearchBar from './SearchBar';
 
 function Navbar({ onSearch, loading }) {
   return (
-    <header className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-8">
+    <header className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-6">
 
       {/* Page Title */}
       <div>
@@ -12,7 +12,7 @@ function Navbar({ onSearch, loading }) {
           Dashboard
         </h1>
 
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-sm text-gray-400 mt-1 mb-2">
           Overview of your GitHub activity
         </p>
       </div>

@@ -1,3 +1,4 @@
+
 import {
   GitBranch,
   Star,
@@ -5,14 +6,14 @@ import {
   Users,
 } from 'lucide-react';
 
-function StatsCards({ user, repositories }) {
+function StatsCards({ user, repositories = [] }) {
   const totalStars = repositories.reduce(
-    (total, repo) => total + repo.stargazers_count,
+    (total, repo) => total + (repo.stargazers_count || 0),
     0
   );
 
   const totalForks = repositories.reduce(
-    (total, repo) => total + repo.forks_count,
+    (total, repo) => total + (repo.forks_count || 0),
     0
   );
 
@@ -20,60 +21,78 @@ function StatsCards({ user, repositories }) {
     {
       title: 'Public Repositories',
       value: user.public_repos,
+      description: 'Public repositories on GitHub',
       icon: GitBranch,
-      bg: 'bg-blue-500/10',
-      text: 'text-blue-400',
+      color: 'text-blue-400',
+      bg: 'bg-[#1E2640]',
     },
     {
       title: 'Total Stars',
       value: totalStars,
+      description: `Across ${repositories.length} loaded repositories`,
       icon: Star,
-      bg: 'bg-yellow-500/10',
-      text: 'text-yellow-400',
+      color: 'text-purple-400',
+      bg: 'bg-[#1E2640]',
     },
     {
       title: 'Total Forks',
       value: totalForks,
+      description: `Across ${repositories.length} loaded repositories`,
       icon: GitFork,
-      bg: 'bg-purple-500/10',
-      text: 'text-purple-400',
+      color: 'text-blue-400',
+      bg: 'bg-[#1E2640]',
     },
     {
       title: 'Followers',
       value: user.followers,
+      description: 'GitHub followers',
       icon: Users,
-      bg: 'bg-green-500/10',
-      text: 'text-green-400',
+      color: 'text-purple-400',
+      bg: 'bg-[#1E2640]',
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <section
+      aria-label="Key developer statistics"
+      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch"
+    >
       {stats.map((stat) => {
         const Icon = stat.icon;
 
         return (
-          <div
+          <article
             key={stat.title}
-            className="bg-[#111827] border border-white/10 rounded-2xl p-5 hover:border-white/20 transition"
+            className="h-full min-w-0 rounded-md border border-[#252E4A] bg-[#12182B] hover:bg-[#161D33] flex flex-col justify-between gap-5 transition-colors duration-200"
+            style={{ padding: '20px' }}
           >
-            <div className="flex items-center justify-between">
-              <p className="text-gray-400 text-sm">
+            {/* Card Header */}
+            <header className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-medium text-[#A8B2D1]">
                 {stat.title}
+              </h3>
+
+              <span
+                className={`inline-flex items-center justify-center w-8 h-8 rounded ${stat.bg} ${stat.color} shrink-0`}
+              >
+                <Icon size={17} />
+              </span>
+            </header>
+
+            {/* Card Value */}
+            <div className="flex flex-col gap-1">
+              <p className="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums text-[#E6E9F8]">
+                {Number(stat.value || 0).toLocaleString('en-US')}
               </p>
 
-              <div className={`w-10 h-10 rounded-xl ${stat.bg} flex items-center justify-center`}>
-                <Icon size={20} className={stat.text} />
-              </div>
+              <p className="text-xs text-[#7F8BAA] leading-relaxed">
+                {stat.description}
+              </p>
             </div>
-
-            <h2 className="text-3xl font-bold text-white mt-5">
-              {stat.value.toLocaleString('en-US')}
-            </h2>
-          </div>
+          </article>
         );
       })}
-    </div>
+    </section>
   );
 }
 
