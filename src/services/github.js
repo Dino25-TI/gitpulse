@@ -1,4 +1,3 @@
-
 import axios from 'axios';
 
 const githubAPI = axios.create({
@@ -41,4 +40,16 @@ export const getActivities = async (username) => {
   );
 
   return response.data;
+};
+export const searchRepositories = async (query) => {
+  const response = await githubAPI.get('/search/repositories', {
+    params: {
+      q: query,
+      sort: 'stars',
+      order: 'desc',
+      per_page: 20,
+    },
+  });
+
+  return response.data.items;
 };

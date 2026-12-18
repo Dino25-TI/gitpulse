@@ -11,26 +11,22 @@ const menuItems = [
   {
     name: 'Dashboard',
     icon: LayoutDashboard,
-    active: true,
   },
   {
     name: 'Explore',
     icon: Compass,
-    active: false,
   },
   {
     name: 'Search History',
     icon: History,
-    active: false,
   },
   {
     name: 'Settings',
     icon: Settings,
-    active: false,
   },
 ];
 
-function Sidebar() {
+function Sidebar({ activePage, onNavigate }) {
   return (
     <aside className="w-60 min-h-screen shrink-0 bg-[#111827] border-r border-white/10 flex flex-col justify-between p-5">
 
@@ -64,27 +60,27 @@ function Sidebar() {
             const Icon = item.icon;
 
             return (
-              <a
-                key={item.name}
-                href="#"
-                className={`relative flex items-center justify-between gap-3 px-3 py-3 rounded-xl transition-all duration-200 ${
-                  item.active
-                    ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-                    : 'text-gray-400 border border-transparent hover:bg-white/5 hover:text-white'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Icon size={19} />
+              <button
+  key={item.name}
+  onClick={() => onNavigate(item.name)}
+  className={`relative w-full flex items-center justify-between gap-3 px-3 py-3 rounded-xl transition-all duration-200 ${
+    activePage === item.name
+      ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+      : 'text-gray-400 border border-transparent hover:bg-white/5 hover:text-white'
+  }`}
+>
+  <div className="flex items-center gap-3">
+    <Icon size={19} />
 
-                  <span className="text-sm font-medium">
-                    {item.name}
-                  </span>
-                </div>
+    <span className="text-sm font-medium">
+      {item.name}
+    </span>
+  </div>
 
-                {item.active && (
-                  <ChevronRight size={15} className="text-blue-400" />
-                )}
-              </a>
+  {activePage === item.name && (
+    <ChevronRight size={15} className="text-blue-400" />
+  )}
+</button>
             );
           })}
         </nav>

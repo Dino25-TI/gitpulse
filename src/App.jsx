@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import Sidebar from './components/Sidebar';
@@ -8,6 +7,9 @@ import LanguageChart from './components/LanguageChart';
 import RepositoryList from './components/RepositoryList';
 import ActivityFeed from './components/ActivityFeed';
 import RepositoryOverview from './components/RepositoryOverview';
+import Explore from './pages/Explore';
+import SearchHistory from './pages/SearchHistory';
+import Settings from './pages/Settings';
 
 import {
   getUser,
@@ -21,6 +23,20 @@ function App() {
   const [error, setError] = useState('');
   const [repositories, setRepositories] = useState([]);
   const [activities, setActivities] = useState([]);
+  const [activePage, setActivePage] = useState('Dashboard');
+  const [searchHistory, setSearchHistory] = useState(() => {
+  const savedHistory = localStorage.getItem('gitpulse-history');
+
+  return savedHistory ? JSON.parse(savedHistory) : [];
+});
+  const saveSearchHistory = (newHistory) => {
+  setSearchHistory(newHistory);
+
+  localStorage.setItem(
+    'gitpulse-history',
+    JSON.stringify(newHistory)
+  );
+};
 
   const handleSearch = async (username) => {
     setLoading(true);
@@ -35,6 +51,20 @@ function App() {
       setUser(userData);
       setRepositories(repoData);
       setActivities(activityData);
+      const newEntry = {
+        login: userData.login,
+        avatar_url: userData.avatar_url,
+        searchedAt: new Date().toISOString(),
+      };
+
+      const updatedHistory = [
+        newEntry,
+        ...searchHistory.filter(
+          (item) => item.login.toLowerCase() !== userData.login.toLowerCase()
+        ),
+      ].slice(0, 20);
+
+      saveSearchHistory(updatedHistory);
     } catch (err) {
       if (err.response?.status === 404) {
         setError('GitHub username tidak ditemukan.');
@@ -47,11 +77,25 @@ function App() {
       setLoading(false);
     }
   };
+  const handleDeleteHistory = (login) => {
+    const updatedHistory = searchHistory.filter(
+      (item) => item.login.toLowerCase() !== login.toLowerCase()
+    );
+
+    saveSearchHistory(updatedHistory);
+  };
+
+  const handleClearHistory = () => {
+    saveSearchHistory([]);
+  };
 
   return (
     <div className="min-h-screen bg-[#0b1020] flex overflow-x-hidden">
 
-      <Sidebar />
+      <Sidebar 
+        activePage={activePage}
+        onNavigate={setActivePage}      
+      />
 
       <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
         <Navbar
@@ -65,7 +109,19 @@ function App() {
             {error}
           </div>
         )}
-
+{activePage === 'Explore' ? (
+  <Explore />
+) : activePage === 'Search History' ? (
+  <SearchHistory
+    history={searchHistory}
+    onSearch={handleSearch}
+    onDelete={handleDeleteHistory}
+    onClear={handleClearHistory}
+  />
+) : activePage === 'Settings' ? (
+  <Settings />
+) : (
+  <>
         
 {/* GitHub Profile */}
 {user && (
@@ -133,9 +189,6 @@ function App() {
   </section>
 )}
 
-
-        
-        
         
 {/* Dashboard Content */}
 <div className="flex flex-col gap-8">
@@ -205,10 +258,8 @@ function App() {
 )}
 
 </div>
-
-
-
-
+  </>
+)}
       </main>
 
     </div>
